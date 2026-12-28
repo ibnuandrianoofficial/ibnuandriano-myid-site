@@ -81,7 +81,7 @@ window.AppUI = {
       navEl.innerHTML = `
         <div class="container nav-inner">
           <a href="index.html" class="brand">
-            <span class="brand-mark">Z</span>
+            <span class="brand-mark">I</span>
             <span class="brand-text">
               <strong>Ibnu</strong>
               <small>${esc(p.status)}</small>
@@ -130,7 +130,7 @@ window.AppUI = {
     }
     if (footEl) {
       footEl.innerHTML = `<div class="container endbar">
-       <a href="https://ibnuandriano.com/" aria-label="ibnuandriano.com"><strong>Ibnu</strong></a><a href="contact.html">Kontak</a><a href="admin.html" rel="nofollow">Admin</a>
+       <a href="https://ibnuandriano.my.id/" aria-label="ibnuandriano.my.id"><strong>Ibnu</strong></a><a href="contact.html">Kontak</a><a href="admin.html" rel="nofollow">Admin</a>
        <button id="copyUrlBtn" aria-label="Salin tautan" title="Salin tautan"><i class="fa-regular fa-copy"></i></button>
        <button id="shareSiteBtn" aria-label="Bagikan" title="Bagikan"><i class="fa-solid fa-share-nodes"></i></button>
       </div>`;
@@ -496,7 +496,7 @@ ${s.level ? `<div class="prog-bar"><div class="prog-fill" style="width:${Number(
     const p = db.profile;
     const wa = '62' + (p.whatsapp || '').replace(/[^0-9]/g, '').replace(/^0+/, '');
     document.getElementById('contactCardsCol').innerHTML = `
-      <a href="https://ibnuandriano.com/" class="card"><strong>Portofolio</strong><p style="overflow-wrap:anywhere">ibnuandriano.com</p></a>
+      <a href="https://ibnuandriano.my.id/" class="card"><strong>Portofolio</strong><p style="overflow-wrap:anywhere">ibnuandriano.my.id</p></a>
       <a href="mailto:${esc(p.email)}" class="card"><strong>Email Resmi</strong><p style="color:var(--accent-hi);">${esc(p.email)}</p></a>
       
 
