@@ -544,6 +544,6 @@ toast(CareerStorage.live?'Pesan tersimpan di kotak masuk Ibnu.':'Lanjutkan pengi
     else if (page === 'certifications') renderCertificationsPage(db);
     else if (page === 'contact') renderContactPage(db);
 
-enhance(db);desk(db); initScrollHelpers();
+enhance(db);desk(db);applyAppearance(db); initScrollHelpers();
   });
 })();
