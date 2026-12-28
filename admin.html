@@ -7,8 +7,8 @@
   <title>Ibnu Andriano · Admin</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-  <link href="css/site.css?v=42" rel="stylesheet">
-<link rel="stylesheet" href="css/ruang.css?v=42"></head>
+  <link href="css/site.css?v=43" rel="stylesheet">
+<link rel="stylesheet" href="css/ruang.css?v=43"></head>
 <body class="dashboard" data-room-default="Ruang Rimba"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portrait-key" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -4 2 2 0 2.55"/></filter></defs></svg><button class="icon-btn" id="modeAdmin" aria-label="Ganti tema"><i class="fa-solid fa-sun"></i></button>
   <section id="adminLoginWrap" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;">
 <div class="card entry"><svg class="entry-art" viewBox="0 0 440 126" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="440" height="130" fill="#193336"/><circle cx="98" cy="52" r="30" fill="#ade6cf"/><circle cx="111" cy="42" r="28" fill="#193336"/><path d="M0 93L80 69L116 84L233 38L306 62L385 40L450 68V135H0" fill="#397079"/><path d="M0 99L91 73L192 97L361 49L450 79V135H0" fill="#275559"/><path d="M0 78L144 111L309 79L453 103V132H0" fill="#12292f"/><path d="M189 19v13m-6 -7h12M367 19v8m-4 -4h8M38 39v7m-3 -4h6" stroke="currentColor"/></svg><div class="entry-body"><div class="entry-label" data-room hidden></div><h1>Ibnu Andriano</h1>
@@ -22,7 +22,7 @@
 
 <form>
 <label class="form-group">Email admin<input class="form-control" type="email" name="user" autocomplete="username" required></label>
-<label class="form-group">Kode pemulihan<input class="form-control" name="code" autocomplete="one-time-code" maxlength="32" required></label>
+<button type="button" hidden id="sendReset" class="btn btn-outline btn-sm">Kirim OTP ke email admin</button><label class="form-group"><span id="codeLabel">Kode pemulihan</span><input class="form-control" name="code" autocomplete="one-time-code" maxlength="32" required></label>
 <label class="form-group">Kata sandi baru<input class="form-control" type="password" name="pass" autocomplete="new-password" minlength="10" maxlength="72" required></label>
 <label class="form-group">Ulangi kata sandi<input class="form-control" type="password" name="again" autocomplete="new-password" minlength="10" maxlength="72" required></label>
 <button type="submit" class="btn btn-primary btn-full">Atur ulang kata sandi</button><output aria-live="polite"></output>
@@ -63,7 +63,7 @@
     </main>
   </div>
   <div class="toast-container" id="toastContainer"></div>
-  <script src="js/appearance.js?v=42"></script><script src="js/photo.js?v=42"></script><script src="js/pdf-lib.min.js"></script><script src="js/resume.js?v=42"></script><script src="js/api.js?v=42"></script>
-  <script src="js/studio.js?v=42"></script><script src="js/panel.js?v=42"></script><script src="js/admin.js?v=42"></script>
+  <script src="js/appearance.js?v=43"></script><script src="js/photo.js?v=43"></script><script src="js/pdf-lib.min.js"></script><script src="js/resume.js?v=43"></script><script src="js/api.js?v=43"></script>
+  <script src="js/studio.js?v=43"></script><script src="js/panel.js?v=43"></script><script src="js/admin.js?v=43"></script>
 </body>
 </html>
