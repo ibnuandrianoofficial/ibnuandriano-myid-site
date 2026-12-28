@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ibnuandriano.my.id/sitemap.xml

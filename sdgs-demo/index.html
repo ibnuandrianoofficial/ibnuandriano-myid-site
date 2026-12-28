@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDGs Goal 1: Tanpa Kemiskinan — Kabupaten Tangerang 2026</title>
+  <meta name="description" content="Demo portofolio Sistem Informasi SDGs Goal 1. Ringkasan agregat merujuk sumber publik; rincian operasional memakai dataset simulasi fiktif.">
+  <meta property="og:title" content="SDGs Goal 1 Kabupaten Tangerang 2026 — Dashboard &amp; Layanan Terpadu">
+  <meta property="og:description" content="Monitoring kemiskinan, penyaluran bansos, UMKM binaan, bursa kerja, donasi, dan peta spasial kecamatan Kabupaten Tangerang.">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="sdg-shell">
+    <!-- Sidebar 10 Modul -->
+    <aside class="sdg-sidebar">
+      <div class="sdg-brand">
+        <span class="sdg-badge-num">1</span>
+        <div>
+          <strong>SDGs Goal 1 — Tangerang</strong>
+          <small>Tanpa Kemiskinan (Data BPS 2026)</small>
+        </div>
+      </div>
+
+      <nav class="sdg-nav" aria-label="Modul SDGs">
+        <button type="button" class="sdg-nav-btn active" data-mod="mod-dashboard"><i class="fa-solid fa-chart-line"></i> 1. Dashboard Monitoring</button>
+        <button type="button" class="sdg-nav-btn" data-mod="mod-penduduk"><i class="fa-solid fa-users"></i> 2. Pendataan Penduduk</button>
+        <button type="button" class="sdg-nav-btn" data-mod="mod-bansos"><i class="fa-solid fa-hand-holding-heart"></i> 3. Penyaluran Bansos</button>
+        <button type="button" class="sdg-nav-btn" data-mod="mod-umkm"><i class="fa-solid fa-store"></i> 4. Program UMKM Binaan</button>
+        <button type="button" class="sdg-nav-btn" data-mod="mod-loker"><i class="fa-solid fa-briefcase"></i> 5. Bursa Kerja</button>
+        <button type="button" class="sdg-nav-btn" data-mod="mod-pelatihan"><i class="fa-solid fa-chalkboard-user"></i> 6. Pelatihan &amp; Edukasi</button>
+        <button type="button" class="sdg-nav-btn" data-mod="mod-donasi"><i class="fa-solid fa-donate"></i> 7. Donasi &amp; Crowdfunding</button>
+        <button type="button" class="sdg-nav-btn" data-mod="mod-pengaduan"><i class="fa-solid fa-bullhorn"></i> 8. Pengaduan Masyarakat</button>
+        <button type="button" class="sdg-nav-btn" data-mod="mod-peta"><i class="fa-solid fa-map-location-dot"></i> 9. Pemetaan Wilayah</button>
+        <button type="button" class="sdg-nav-btn" data-mod="mod-admin"><i class="fa-solid fa-user-shield"></i> 10. Admin &amp; Laporan</button>
+      </nav>
+
+      <a href="../index.html" class="btn btn-sm"><i class="fa-solid fa-arrow-left"></i> Kembali ke Portofolio</a>
+    </aside>
+
+    <!-- Konten Utama -->
+    <main class="sdg-main">
+      <header class="sdg-topbar">
+        <div>
+          <h1 id="modTitle">Dashboard Monitoring SDGs Goal 1 — Kabupaten Tangerang</h1>
+          <small style="color:var(--text-muted);">Ringkasan statistik merujuk sumber publik. Semua data warga, bantuan, dan UMKM adalah simulasi fiktif yang tersimpan di browser.</small>
+        </div>
+        <div class="sdg-topbar-actions">
+          <button type="button" class="btn btn-sm" data-print><i class="fa-solid fa-print"></i> Cetak / PDF</button>
+          <button type="button" class="btn btn-red btn-sm" id="resetSdgsBtn"><i class="fa-solid fa-rotate-left"></i> Reset Data</button>
+        </div>
+      </header>
+
+      <div class="sdg-content">
+        <!-- 1. Dashboard -->
+        <section class="mod-panel active" id="mod-dashboard">
+          <div class="kpi-grid">
+            <div class="sdg-card kpi-card">
+              <div class="kpi-sub">Penduduk Miskin (BPS 2025)</div>
+              <div class="kpi-val">265,90 Ribu</div>
+              <div class="kpi-sub">265.900 Jiwa (Rilis 25 Sep 2026)</div>
+            </div>
+            <div class="sdg-card kpi-card">
+              <div class="kpi-sub">Persentase Kemiskinan</div>
+              <div class="kpi-val">6,42%</div>
+              <div class="kpi-sub">Turun dari 7,40% (2024)</div>
+            </div>
+            <div class="sdg-card kpi-card">
+              <div class="kpi-sub">Cakupan Bansos Terverifikasi</div>
+              <div class="kpi-val">93,2%</div>
+              <div class="kpi-sub">PKH, BLT Desa &amp; Sembako</div>
+            </div>
+            <div class="sdg-card kpi-card">
+              <div class="kpi-sub">UMKM Binaan Aktif</div>
+              <div class="kpi-val">1.480</div>
+              <div class="kpi-sub">Tersebar di 29 Kecamatan</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="sdg-card">
+              <h2 style="font-size:15px;margin-bottom:12px;">Tren Penurunan Persentase Kemiskinan (2021–2025)</h2>
+              <canvas id="trenChart" height="190"></canvas>
+            </div>
+            <div class="sdg-card">
+              <h2 style="font-size:15px;margin-bottom:12px;">Prioritas Kecamatan Zona Merah &amp; Kuning</h2>
+              <canvas id="kecChart" height="190"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Pendataan Penduduk -->
+        <section class="mod-panel" id="mod-penduduk">
+          <div class="sdg-card">
+            <h2 style="font-size:16px;margin-bottom:12px;">Tambah Data Penduduk Pra-Sejahtera (DTSEN Desil 1–2)</h2>
+            <form id="formPenduduk">
+              <div class="form-row">
+                <input class="inp" name="kodeDemo" placeholder="Kode demo (contoh: DEMO-004)" required>
+                <input class="inp" name="nama" placeholder="Nama simulasi" required>
+                <input class="inp" name="kecamatan" placeholder="Kecamatan (cth: Pakuhaji)" required>
+                <select class="inp" name="desil"><option>Desil 1</option><option>Desil 2</option></select>
+              </div>
+              <button type="submit" class="btn btn-red btn-sm"><i class="fa-solid fa-plus"></i> Simpan Penduduk</button>
+            </form>
+          </div>
+          <div class="sdg-card tbl-wrap">
+            <table><thead><tr><th>Kode demo</th><th>Nama simulasi</th><th>Kecamatan</th><th>Desil</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tblPenduduk"></tbody></table>
+          </div>
+        </section>
+
+        <!-- 3. Bansos -->
+        <section class="mod-panel" id="mod-bansos">
+          <div class="sdg-card">
+            <h2 style="font-size:16px;margin-bottom:12px;">Catat Penyaluran Bantuan Sosial</h2>
+            <form id="formBansos">
+              <div class="form-row">
+                <input class="inp" name="penerima" placeholder="Nama Penerima" required>
+                <select class="inp" name="program"><option>PKH</option><option>BLT Desa</option><option>Sembako BPNT</option></select>
+                <input class="inp" name="kecamatan" placeholder="Kecamatan" required>
+                <input class="inp" name="nominal" placeholder="Nominal (cth: Rp 300.000)" required>
+                <input class="inp" type="date" name="jadwal" required>
+              </div>
+              <button type="submit" class="btn btn-red btn-sm"><i class="fa-solid fa-plus"></i> Tambah Penyaluran</button>
+            </form>
+          </div>
+          <div class="sdg-card tbl-wrap">
+            <table><thead><tr><th>Penerima</th><th>Program</th><th>Kecamatan</th><th>Nominal</th><th>Jadwal</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tblBansos"></tbody></table>
+          </div>
+        </section>
+
+        <!-- 4. UMKM -->
+        <section class="mod-panel" id="mod-umkm">
+          <div class="sdg-card">
+            <h2 style="font-size:16px;margin-bottom:12px;">Daftarkan UMKM Binaan Baru</h2>
+            <form id="formUmkm">
+              <div class="form-row">
+                <input class="inp" name="usaha" placeholder="Nama Usaha" required>
+                <input class="inp" name="pemilik" placeholder="Nama Pemilik" required>
+                <input class="inp" name="kecamatan" placeholder="Kecamatan" required>
+                <input class="inp" name="omzet" placeholder="Estimasi Omzet/bln" required>
+              </div>
+              <button type="submit" class="btn btn-red btn-sm"><i class="fa-solid fa-plus"></i> Simpan UMKM</button>
+            </form>
+          </div>
+          <div class="grid-3" id="gridUmkm"></div>
+        </section>
+
+        <!-- 5. Bursa Kerja -->
+        <section class="mod-panel" id="mod-loker">
+          <div class="grid-3" id="gridLoker"></div>
+        </section>
+
+        <!-- 6. Pelatihan -->
+        <section class="mod-panel" id="mod-pelatihan">
+          <div class="grid-2" id="gridPelatihan"></div>
+        </section>
+
+        <!-- 7. Donasi -->
+        <section class="mod-panel" id="mod-donasi">
+          <div class="grid-2" id="gridDonasi"></div>
+        </section>
+
+        <!-- 8. Pengaduan -->
+        <section class="mod-panel" id="mod-pengaduan">
+          <div class="sdg-card">
+            <h2 style="font-size:16px;margin-bottom:12px;">Buat Tiket Pengaduan Masyarakat</h2>
+            <form id="formPengaduan">
+              <div class="form-row">
+                <input class="inp" name="pelapor" placeholder="Nama / Identitas Pelapor" required>
+                <input class="inp" name="kategori" placeholder="Kategori Masalah (cth: Bansos Salah Sasaran)" required>
+                <input class="inp" name="kecamatan" placeholder="Kecamatan" required>
+              </div>
+              <button type="submit" class="btn btn-red btn-sm"><i class="fa-solid fa-paper-plane"></i> Kirim Pengaduan</button>
+            </form>
+          </div>
+          <div class="sdg-card tbl-wrap">
+            <table><thead><tr><th>No. Tiket</th><th>Pelapor</th><th>Kategori</th><th>Kecamatan</th><th>Status</th></tr></thead><tbody id="tblPengaduan"></tbody></table>
+          </div>
+        </section>
+
+        <!-- 9. Pemetaan -->
+        <section class="mod-panel" id="mod-peta">
+          <div class="sdg-card">
+            <h2 style="font-size:16px;margin-bottom:8px;">Peta Sebaran Zona Kemiskinan Kecamatan — Kabupaten Tangerang</h2>
+            <p style="color:var(--text-muted);font-size:12.5px;margin-bottom:12px;">Merah: &gt; 7% | Kuning: 4,5% – 7% | Hijau: &lt; 4,5% (Klik marker untuk detail jumlah jiwa miskin).</p>
+            <div id="sdgsMap"></div>
+          </div>
+        </section>
+
+        <!-- 10. Admin & Laporan -->
+        <section class="mod-panel" id="mod-admin">
+          <div class="sdg-card">
+            <h2 style="font-size:16px;margin-bottom:8px;">Panel Kontrol &amp; Laporan Resmi</h2>
+            <p style="color:var(--text-muted);margin-bottom:14px;">Seluruh data operasional di atas tersimpan di LocalStorage browser Anda dan dapat dicetak langsung ke PDF tanpa server backend.</p>
+            <button type="button" class="btn btn-red" data-print><i class="fa-solid fa-file-pdf"></i> Cetak Laporan Lengkap (PDF)</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Footer Referensi Resmi -->
+      <footer class="sdg-footer">
+        <strong>Referensi Data Resmi:</strong>
+        <a href="https://tangerangkab.bps.go.id/id/publication/2026/09/25/4b93050c79a46661b2074554/statistik-daerah-kabupaten-tangerang-2026.html" target="_blank" rel="noopener">BPS Kab. Tangerang 2026</a> •
+        <a href="https://opendata.tangerangkab.go.id/" target="_blank" rel="noopener">Open Data Kab. Tangerang</a> •
+        <a href="http://dashboard-dtsen.pemberdayaan.go.id/" target="_blank" rel="noopener">Dashboard DTSEN Kemenko PM</a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+<script src="../js/print-controls.js"></script>
+</body>
+</html>
