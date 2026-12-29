@@ -292,7 +292,8 @@ ${["github","linkedin"].filter(k=>p[k]).map(k=>`<a class="btn btn-outline btn-sm
           <div style="display:flex;flex-wrap:wrap;gap:6px;">${(pr.teknologi || []).slice(0, 4).map(t => `<span class="badge">${esc(t)}</span>`).join('')}</div>
         </div>
         <div style="display:flex;gap:8px;padding-top:10px;border-top:1px solid var(--border);">
-          <a href="${esc(pr.demo_url || 'portfolio.html')}" class="btn btn-primary btn-sm">${pr.demo_url?"Lihat proyek":"Portofolio"}</a>
+          ${pr.production_url ? `<a href="${esc(pr.production_url)}" class="btn btn-primary btn-sm">Buka aplikasi Railway</a>` : ''}
+          <a href="${esc(pr.demo_url || 'portfolio.html')}" class="btn ${pr.production_url ? 'btn-outline' : 'btn-primary'} btn-sm">${pr.production_url ? "Coba demo" : pr.demo_url ? "Lihat proyek" : "Portofolio"}</a>
           <a href="portfolio.html#${pr.id}" class="btn btn-outline btn-sm">Lihat detail</a>
         </div>
       </article>

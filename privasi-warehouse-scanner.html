@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privasi OTP · Warehouse Scanner</title>
+  <link rel="stylesheet" href="/css/site.css?v=34">
+</head>
+<body>
+  <main class="container section">
+    <p><a href="/warehouse-scanner.html">Kembali ke Warehouse Scanner</a></p>
+    <h1>Privasi dan penggunaan data Gmail</h1>
+    <p>Warehouse Scanner · PT Adis Dimension Footwear</p>
+    <section class="card">
+      <h2>Izin Google dan tujuan penggunaan</h2>
+      <p>Pengelola mengotorisasi satu akun Gmail sebagai pengirim. Aplikasi menggunakan izin Gmail untuk mengirim saja (<code>gmail.send</code>) saat pengguna meminta pemulihan kata sandi. Aplikasi tidak meminta akses untuk membaca kotak masuk, kontak, atau lampiran.</p>
+      <h2>Data yang diproses dan disimpan</h2>
+      <p>Google memproses alamat pengirim, alamat email terdaftar penerima, dan isi pesan yang memuat kode reset. Kode berlaku 10 menit dan hanya bisa digunakan sekali. Aplikasi menyimpan hash kode, waktu kedaluwarsa, dan jumlah percobaan verifikasi di basis data. Kredensial OAuth pengirim disimpan sebagai variabel rahasia pada layanan aplikasi di Railway.</p>
+      <h2>Pembagian data dan kontrol pengirim</h2>
+      <p>Data pengiriman digunakan untuk menyampaikan kode kepada pemilik akun dan menjalankan pemulihan kata sandi. Pengelola akun pengirim dapat mencabut izin melalui pengaturan Akun Google. Pencabutan menghentikan pengiriman OTP melalui akun tersebut.</p>
+      <p>Penggunaan informasi yang diterima dari Google API mengikuti <a href="https://developers.google.com/terms/api-services-user-data-policy#limited-use">Google API Services User Data Policy</a>, termasuk persyaratan Limited Use.</p>
+      <h2>Kontak</h2>
+      <p>Pertanyaan tentang penggunaan data Gmail dapat dikirim ke <a href="mailto:ibnuandrianoofficial@gmail.com">ibnuandrianoofficial@gmail.com</a>.</p>
+    </section>
+  </main>
+</body>
+</html>

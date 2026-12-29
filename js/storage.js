@@ -41,6 +41,16 @@ const CareerStorage={
  for(const k of Object.keys(d))if(k!=='profile')d[k]=v[k]===false?[]:d[k].filter(x=>x.visible!==false)
  for(const k of ['testimonials','achievements','faq'])d.profile[k]=d.profile[k].filter(x=>x.visible!==false)
  if(v.photo===false)d.profile.avatar=''
+ const warehouse = d.projects.find(project => project.slug === 'inventaris-pemindaian-barcode')
+ if(warehouse){
+   warehouse.production_url = 'https://pt-adis-warehouse-scanner.up.railway.app/'
+   warehouse.dokumentasi_url = '/warehouse-scanner.html'
+   warehouse.deskripsi = 'Kelola packing list Excel/CSV per PO, pindai barcode, dan pantau progres barang. Petugas dengan akun aktif dapat memindai tanpa menunggu Super Admin masuk.'
+   warehouse.fitur = [
+     ...warehouse.fitur,
+     'Pengelolaan dua Super Admin dan pemulihan kata sandi melalui OTP email'
+   ]
+ }
  return d
  },
  async send(x,email){
