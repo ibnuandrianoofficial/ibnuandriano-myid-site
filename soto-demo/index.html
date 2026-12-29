@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Demo Pemesanan · Soto Lamongan Cak Joyo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header><a href="/portfolio.html">← Portofolio</a><span>Demo pemesanan</span></header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">KULINER · STUDI KASUS</p><h1>Soto Lamongan<br>Cak Joyo</h1>
+      <p>Jelajahi alur menu, keranjang, dan pelacakan pesanan.</p></div>
+      <svg viewBox="0 0 220 160" role="img" aria-label="Ilustrasi mangkuk soto">
+        <ellipse cx="110" cy="62" rx="94" ry="30" fill="#f4cf72"/>
+        <path d="M16 62q12 76 94 80 82-4 94-80c-33 38-155 38-188 0" fill="#e7e1cb"/>
+        <path d="M43 94q67 31 134 0" fill="none" stroke="#9f4430" stroke-width="5"/>
+        <g fill="#f8edb0"><ellipse cx="62" cy="56" rx="15" ry="7"/><ellipse cx="112" cy="69" rx="18" ry="7"/><ellipse cx="151" cy="52" rx="14" ry="6"/></g>
+        <g fill="#428342"><path d="m79 45 16 7-13 7-12-6z"/><path d="m128 48 17 5-10 8-15-5z"/><path d="m160 66 12-5 10 5-14 6z"/></g>
+      </svg>
+    </section>
+    <p class="notice">Simulasi dengan menu dan harga contoh. Pesanan tidak dikirim ke restoran dan tidak memerlukan pembayaran.</p>
+    <div class="layout">
+      <section><h2>Menu</h2><div id="menu" class="menu"></div></section>
+      <section class="cart"><h2>Keranjang</h2>
+        <label for="type">Jenis pesanan</label><select id="type"><option>Makan di tempat</option><option>Bawa pulang</option><option>Antar</option></select>
+        <div id="items"></div><p class="total">Total <strong id="total">Rp0</strong></p>
+        <button id="submit" type="button">Simulasikan pesanan</button>
+        <p id="result" role="status" aria-live="polite"></p>
+        <button id="reset" type="button" class="secondary">Reset demo</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

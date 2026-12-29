@@ -43,8 +43,11 @@ const CareerStorage={
  if(v.photo===false)d.profile.avatar=''
  const warehouse = d.projects.find(project => project.slug === 'inventaris-pemindaian-barcode')
  if(warehouse){
-   warehouse.production_url = 'https://pt-adis-warehouse-scanner.up.railway.app/'
+   warehouse.production_url = ''
    warehouse.dokumentasi_url = '/warehouse-scanner.html'
+   warehouse.demo_url = '/warehouse-demo/index.html'
+   if(warehouse.status==='Aplikasi Railway')warehouse.status='Demo interaktif'
+   warehouse.dokumentasi = 'Demo publik menggunakan data sintetis untuk mencoba pemindaian dan pengelolaan manifest.'
    warehouse.deskripsi = 'Kelola packing list Excel/CSV per PO, pindai barcode, dan pantau progres barang. Petugas dengan akun aktif dapat memindai tanpa menunggu Super Admin masuk.'
    warehouse.fitur = [
      ...warehouse.fitur,

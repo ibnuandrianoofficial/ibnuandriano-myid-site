@@ -36,11 +36,11 @@ document.addEventListener('DOMContentLoaded', async () => {
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid var(--border);">
-          ${pr.production_url ? `<a href="${esc(pr.production_url)}" class="btn btn-primary btn-sm">Buka aplikasi Railway</a>` : ''}
-          ${pr.production_url && pr.dokumentasi_url ? `<a href="${esc(pr.dokumentasi_url)}" class="btn btn-outline btn-sm">Tentang proyek</a>` : ''}
-          ${pr.demo_url ? `<a href="${esc(pr.demo_url)}" class="btn ${pr.production_url ? 'btn-outline' : 'btn-primary'} btn-sm"><i class="fa-solid fa-play"></i> ${pr.production_url ? 'Coba demo' : 'Lihat proyek'}</a>` : ''}
+          ${pr.slug === 'inventaris-pemindaian-barcode' ? `<a href="${esc(window.ProjectLinks.links(pr).detail)}" class="btn btn-primary btn-sm">Lihat Proyek</a>` : ''}
+          ${window.ProjectLinks.links(pr).demo ? `<a href="${esc(window.ProjectLinks.links(pr).demo)}" class="btn btn-outline btn-sm"><i class="fa-solid fa-play"></i> Coba Demo</a>` : ''}
+          ${window.ProjectLinks.links(pr).web ? `<a href="${esc(window.ProjectLinks.links(pr).web)}" class="btn btn-outline btn-sm">${esc(window.ProjectLinks.links(pr).webLabel)}</a>` : ''}
           ${pr.repo_url ? `<a href="${esc(pr.repo_url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm"><i class="fa-brands fa-github"></i> Sumber</a>` : ''}
-          <button type="button" class="btn btn-ghost btn-sm" data-proj-id="${pr.id}"><i class="fa-solid fa-book"></i> Dokumentasi</button>
+          <button type="button" class="btn ${pr.slug === 'inventaris-pemindaian-barcode' ? 'btn-ghost' : 'btn-primary'} btn-sm" data-proj-id="${esc(pr.id)}"><i class="fa-solid fa-book"></i> ${pr.slug === 'inventaris-pemindaian-barcode' ? 'Ringkasan' : 'Lihat Proyek'}</button>
         </div>
       </article>
     `).join('') : '<div class="card">Tidak ada proyek yang sesuai filter pencarian.</div>';
@@ -51,8 +51,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!pr) return;
         openModal(pr.nama, `
           <p style="color:var(--text-muted);margin-bottom:12px;">${esc(pr.deskripsi)}</p>
+          ${window.ProjectLinks.links(pr).demo ? `<p><a class="btn btn-outline btn-sm" href="${esc(window.ProjectLinks.links(pr).demo)}">Coba Demo</a></p>` : ''}
           <h4 style="margin-bottom:6px;">Langkah kerja</h4>
           <ul class="bullets" style="margin-bottom:14px;">${(pr.fitur || []).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+          ${[['Latar belakang',pr.latar_belakang],['Tujuan',pr.tujuan],['Peran',pr.peran],['Arsitektur',pr.arsitektur],['Tantangan',pr.tantangan],['Solusi',pr.solusi],['Hasil',pr.hasil]].filter(([,v])=>v).map(([k,v])=>`<p style="margin-bottom:8px"><strong>${esc(k)}</strong> · ${esc(v)}</p>`).join('')}
           <p style="margin-bottom:8px;"><strong>Keterangan</strong> ${esc(pr.dokumentasi)}</p>
           <p><strong>Keahlian</strong> ${(pr.teknologi || []).map(t => esc(t)).join(', ')}</p>
         `);
