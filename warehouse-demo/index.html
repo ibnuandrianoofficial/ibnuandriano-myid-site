@@ -1,16 +1,17 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Export Scanner · Demo PT Adis Dimension Footwear</title>
-<link rel="stylesheet" href="dashboard.css?v=1"><script src="dashboard.js?v=1" defer></script></head>
+<title>PT Adis Dimension Footwear · Demo Scanner</title>
+<link rel="stylesheet" href="dashboard.css?v=3">
+<script src="manifest-reader.js?v=1" defer></script><script src="dashboard.js?v=3" defer></script></head>
 <body>
-<div class="shell"><aside class="side"><div class="side-brand"><span class="brand-icon">▥</span><div><b>Export Scanner</b><small>Petugas Demo · Scanner</small></div></div>
-<nav id="nav" aria-label="Navigasi scanner">
-<button data-view="dashboard"><span>▦</span> Dashboard</button><button data-view="scan"><span>▥</span> Scan</button>
-<button data-view="shipments"><span>▣</span> Pengiriman</button><button data-view="history"><span>◷</span> Riwayat</button>
-<a href="manifest.html"><span>⇧</span> Impor manifest</a></nav>
-<a class="back" href="../portfolio.html">← Kembali ke portofolio</a></aside>
-<main><div class="top"><span>Warehouse Export Operations</span><span class="live"><i></i> Demo lokal</span></div>
-<div id="content"></div><p class="disclaimer">Simulasi portofolio dengan data sintetis di browser. Tidak terhubung ke sistem produksi.</p></main></div>
-<div id="overlay" class="overlay" hidden><div class="alert-box" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle"><h2 id="alertTitle">DOUBLE SCAN</h2><p id="alertText"></p><button id="dismiss">Tutup, barang tidak disimpan</button></div></div>
+<div class="shell">
+<aside class="side">
+  <div class="side-brand"><span class="brand-icon" id="brandIcon"></span><div><b>PT Adis Dimension Footwear</b><small>Operasional gudang</small></div></div>
+  <nav id="nav" aria-label="Navigasi utama"></nav>
+  <div class="side-account"><b>Petugas Demo</b><small>Scanner · simulasi</small><a href="../portfolio.html">← Kembali ke portofolio</a></div>
+</aside>
+<main><div id="content"></div><p class="disclaimer">Demo portofolio · Data disimpan sementara di browser dan tidak terhubung ke sistem produksi.</p></main>
+</div>
+<div id="overlay" class="overlay" hidden><div class="alert-box" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle"><h2 id="alertTitle"></h2><p id="alertText"></p><button id="dismiss">Tutup, barang tidak disimpan</button></div></div>
 <div id="success" class="success" role="status" hidden></div>
 </body></html>
