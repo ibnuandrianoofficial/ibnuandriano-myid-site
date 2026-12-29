@@ -37,6 +37,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid var(--border);">
           ${pr.production_url ? `<a href="${esc(pr.production_url)}" class="btn btn-primary btn-sm">Buka aplikasi Railway</a>` : ''}
+          ${pr.production_url && pr.dokumentasi_url ? `<a href="${esc(pr.dokumentasi_url)}" class="btn btn-outline btn-sm">Tentang proyek</a>` : ''}
           ${pr.demo_url ? `<a href="${esc(pr.demo_url)}" class="btn ${pr.production_url ? 'btn-outline' : 'btn-primary'} btn-sm"><i class="fa-solid fa-play"></i> ${pr.production_url ? 'Coba demo' : 'Lihat proyek'}</a>` : ''}
           ${pr.repo_url ? `<a href="${esc(pr.repo_url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm"><i class="fa-brands fa-github"></i> Sumber</a>` : ''}
           <button type="button" class="btn btn-ghost btn-sm" data-proj-id="${pr.id}"><i class="fa-solid fa-book"></i> Dokumentasi</button>
