@@ -1,37 +1,23 @@
 <!doctype html>
-<html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Demo Pemesanan · Soto Lamongan Cak Joyo</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
-</head>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soto Lamongan Cak Joyo · Demo</title><link rel="stylesheet" href="style.css?v=2"><script src="catalog.js" defer></script><script src="app.js?v=2" defer></script></head>
 <body>
-  <header><a href="/portfolio.html">← Portofolio</a><span>Demo pemesanan</span></header>
-  <main>
-    <section class="intro">
-      <div><p class="eyebrow">KULINER · STUDI KASUS</p><h1>Soto Lamongan<br>Cak Joyo</h1>
-      <p>Jelajahi alur menu, keranjang, dan pelacakan pesanan.</p></div>
-      <svg viewBox="0 0 220 160" role="img" aria-label="Ilustrasi mangkuk soto">
-        <ellipse cx="110" cy="62" rx="94" ry="30" fill="#f4cf72"/>
-        <path d="M16 62q12 76 94 80 82-4 94-80c-33 38-155 38-188 0" fill="#e7e1cb"/>
-        <path d="M43 94q67 31 134 0" fill="none" stroke="#9f4430" stroke-width="5"/>
-        <g fill="#f8edb0"><ellipse cx="62" cy="56" rx="15" ry="7"/><ellipse cx="112" cy="69" rx="18" ry="7"/><ellipse cx="151" cy="52" rx="14" ry="6"/></g>
-        <g fill="#428342"><path d="m79 45 16 7-13 7-12-6z"/><path d="m128 48 17 5-10 8-15-5z"/><path d="m160 66 12-5 10 5-14 6z"/></g>
-      </svg>
-    </section>
-    <p class="notice">Simulasi dengan menu dan harga contoh. Pesanan tidak dikirim ke restoran dan tidak memerlukan pembayaran.</p>
-    <div class="layout">
-      <section><h2>Menu</h2><div id="menu" class="menu"></div></section>
-      <section class="cart"><h2>Keranjang</h2>
-        <label for="type">Jenis pesanan</label><select id="type"><option>Makan di tempat</option><option>Bawa pulang</option><option>Antar</option></select>
-        <div id="items"></div><p class="total">Total <strong id="total">Rp0</strong></p>
-        <button id="submit" type="button">Simulasikan pesanan</button>
-        <p id="result" role="status" aria-live="polite"></p>
-        <button id="reset" type="button" class="secondary">Reset demo</button>
-      </section>
-    </div>
-  </main>
-</body>
-</html>
+<header class="nav"><a class="brand" href="#beranda"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="#ffca59"/><g fill="none" stroke="#123e31" stroke-width="2.4" stroke-linecap="round"><path d="M10 26h34c-1 9-8 15-17 15S11 35 10 26Z" fill="#123e31"/><path d="M20 44h14M19 21c4-5-5-5 0-11m8 11c5-6-5-7 1-14m7 14c4-5-5-5 0-11"/></g></svg><span><b>Cak Joyo</b><small>Soto Lamongan</small></span></a>
+<nav><a href="#beranda">Beranda</a><a href="#menu-section">Daftar Menu</a><a href="#lacak">Lacak Pesanan</a></nav>
+<button id="openCart" type="button">Keranjang <span id="count">0</span></button></header>
+<main id="beranda"><section class="hero"><div class="hero-photo"></div><div class="hero-content"><p class="eyebrow">SOTO LAMONGAN · CAK JOYO</p><h1>Soto Lamongan<br><em>Cak Joyo</em></h1><p>Kaldu kuning hangat, suwiran ayam, dan taburan koya udang renyah dalam satu mangkuk.</p><a class="primary" href="#menu-section">Lihat menu ↓</a><div class="hours">◷ &nbsp; Buka 06.00–17.00</div></div></section>
+<section class="catalog" id="menu-section"><div class="section-head"><h2>Menu kami</h2><label class="search">⌕ <input id="search" type="search" placeholder="Cari makanan atau minuman" aria-label="Cari menu"></label></div>
+<div class="tabs" id="categories"></div><div class="grid" id="menu"></div><p id="empty" hidden>Menu tidak ditemukan. Coba kata lain.</p></section>
+<section id="lacak" class="tracking"><h2>Lacak pesanan</h2><p>Masukkan kode dari checkout simulasi pada perangkat ini.</p><form id="trackForm"><input id="trackCode" placeholder="CJ-DEMO-…" required aria-label="Kode pesanan"><button>Periksa</button></form><p id="trackResult" role="status"></p></section></main>
+<footer><b>Soto Lamongan Cak Joyo</b><p>Demo portofolio · Foto menu dan tampilan mengacu pada situs proyek. Pesanan simulasi tidak dikirim ke warung.</p><a href="../portfolio.html">← Kembali ke portofolio</a></footer>
+<dialog id="cart"><div class="dialog-head"><h2 id="cartTitle">Keranjang Pesanan</h2><button class="close" id="closeCart" aria-label="Tutup keranjang">×</button></div><div id="cartItems"></div><div class="bill"><b>Total</b><strong id="cartTotal">Rp 0</strong></div><button id="checkoutBtn" class="wide">Lanjut ke checkout →</button></dialog>
+<dialog id="checkout"><div class="dialog-head"><h2>Checkout</h2><button class="close" id="closeCheckout" aria-label="Tutup checkout">×</button></div><form id="orderForm">
+<p class="note">Simulasi lokal. Gunakan data contoh. Tidak ada pembayaran atau pengiriman pesanan.</p>
+<label>Layanan<select id="service"><option>Makan di tempat</option><option>Bawa pulang</option><option>Diantar</option></select></label>
+<label id="seatField">Nomor meja<select id="seat"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label id="addressField" hidden>Alamat contoh<input id="address" placeholder="Alamat simulasi"></label>
+<label>Catatan (opsional)<input maxlength="120" placeholder="Misalnya sambal dipisah"></label>
+<label>Metode pembayaran<select><option>Kasir</option><option>QRIS (simulasi)</option><option>Transfer (simulasi)</option></select></label>
+<div class="bill"><b>Total</b><strong id="checkoutTotal"></strong></div><button class="wide">Buat pesanan simulasi</button></form></dialog>
+<dialog id="receipt"><div class="dialog-head"><h2>Struk simulasi</h2><button class="close" id="closeReceipt" aria-label="Tutup struk">×</button></div><div id="receiptBody"></div><button id="trackReceipt" class="wide">Lacak pesanan</button></dialog>
+</body></html>
