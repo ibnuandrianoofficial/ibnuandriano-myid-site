@@ -1,5 +1,5 @@
 const BASE='https://ibnu-id-admin.ibnuandrianoofficial.workers.dev/'
-const PAN_PROJECT_NAME = 'Planning Actual Match (PAN)'
+const PAM_PROJECT_NAME = 'Planning Actual Match (PAM)'
 let currentRevision
 async function publishedProjectData(){
  const response = await fetch('/published-projects.json', {cache:'no-cache'})
@@ -72,13 +72,13 @@ const CareerStorage={
  if(v.photo===false)d.profile.avatar=''
  const warehouse = d.projects.find(project => project.slug === 'inventaris-pemindaian-barcode')
  if(warehouse){
-   warehouse.nama = PAN_PROJECT_NAME + ' — PT Adis Dimension Footwear'
+   warehouse.nama = PAM_PROJECT_NAME + ' — PT Adis Dimension Footwear'
    warehouse.production_url = ''
    warehouse.dokumentasi_url = '/warehouse-scanner.html'
    warehouse.demo_url = '/warehouse-demo/index.html'
    if(warehouse.status==='Aplikasi Railway')warehouse.status='Demo interaktif'
    warehouse.dokumentasi = 'Demo publik menggunakan data sintetis untuk mencoba pemindaian dan pengelolaan manifest.'
-   warehouse.deskripsi = 'Kelola packing list Excel/CSV per PO, pindai barcode, dan pantau progres barang. Petugas dengan akun aktif dapat memindai tanpa menunggu Super Admin masuk.'
+   warehouse.deskripsi = 'Impor dan ekspor Excel/CSV, buka isi daftar per PO, dan periksa barcode barang. Petugas dengan akun aktif dapat memindai tanpa menunggu Super Admin masuk.'
    warehouse.fitur = [
      ...warehouse.fitur,
      'Pengelolaan dua Super Admin dan pemulihan kata sandi melalui OTP email'
