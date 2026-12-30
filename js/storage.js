@@ -1,15 +1,33 @@
 const BASE='https://ibnu-id-admin.ibnuandrianoofficial.workers.dev/'
 const PAN_PROJECT_NAME = 'Planning Actual Match (PAN)'
 let currentRevision
+async function publishedProjectData(){
+ const response = await fetch('/published-projects.json', {cache:'no-cache'})
+ if(!response.ok) throw new Error('Daftar proyek cadangan tidak dapat dimuat')
+ const projects = await response.json()
+ if(!Array.isArray(projects) || !projects.length) throw new Error('Daftar proyek cadangan kosong')
+ return {
+   profile:{
+     nama:'Ibnu Andriano', inisial:'IA', status:'Portofolio proyek', ringkasan:'',
+     visibility:{}, testimonials:[], achievements:[], faq:[]
+   },
+   projects, skills:[], blog:[], certificates:[]
+ }
+}
 async function liveData(){
- for(let n=0;n<2;n++)try{
- const r=await fetch(BASE+'site.json',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout?.(10000)})
+ const projectPage = ['portfolio','projects'].includes(document.body.dataset.page)
+ const attempts = projectPage ? 1 : 2
+ for(let n=0;n<attempts;n++)try{
+ const r=await fetch(BASE+'site.json',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout?.(projectPage ? 4500 : 10000)})
  if(!r.ok)continue
  const {site,revision}=await r.json()
  currentRevision=revision
  if(site.profile.original)document.getElementById('heroAvatar')?.classList.add('original-portrait')
  return site
  }catch{}
+ if(projectPage){
+   try { return await publishedProjectData() } catch {}
+ }
  const box=document.createElement('section')
  box.className='card container';box.style.marginTop='96px'
  box.innerHTML='<h2>Data belum dapat dimuat</h2><p>Periksa koneksi internet lalu coba lagi.</p><a href="admin.html">Admin</a> · <a href="">Muat ulang</a>'
@@ -17,9 +35,9 @@ async function liveData(){
    const project = document.createElement('section')
    const heading = document.createElement('h2')
    const link = document.createElement('a')
-   link.href = '/warehouse-scanner.html'
-   heading.textContent = PAN_PROJECT_NAME + ' — PT Adis Dimension Footwear'
-   link.textContent = 'Tentang proyek'
+   link.href = '/portfolio.html'
+   heading.textContent = 'Portofolio Proyek'
+   link.textContent = 'Lihat daftar proyek'
    project.append(heading, link)
    box.append(project)
  }
@@ -88,7 +106,7 @@ function enhance(db){
  for(const [k,s] of Object.entries({stats:'#heroStatsGrid',status:'.status-pill',social:'#heroSocialLinks',terminal:'#terminal'}))if(v[k]===false)q(s)?.classList.add('hidden')
  for(const [k,page] of Object.entries({skills:'skills',projects:'portfolio',about:'about',certificates:'certifications',experience:'experience',education:'education',blog:'blog',contact:'contact',cv:'cv'})){
  if(v[k]===false){document.querySelectorAll('a[href="'+page+'.html"]').forEach(a=>a.classList.add('hidden'));if(document.body.dataset.page===page)q('main').textContent='Bagian ini sedang disembunyikan.'}}
- document.querySelectorAll('a[href*="CV-Ibnu.pdf"]').forEach(a=>{a.href=BASE+'CV-Ibnu.pdf?v='+currentRevision;if(v.cv===false)a.remove()})
+ document.querySelectorAll('a[href*="CV-Ibnu.pdf"]').forEach(a=>{if(currentRevision)a.href=BASE+'CV-Ibnu.pdf?v='+currentRevision;if(v.cv===false)a.remove()})
  if(q('#heroAvatar')){
  if(!db.certificates.length&&db.education.length&&v.certificates!==false){
  const parent=q('#homeCertList').parentElement

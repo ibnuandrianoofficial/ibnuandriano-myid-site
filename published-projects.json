@@ -1,0 +1,153 @@
+[
+  {
+    "id": 1,
+    "slug": "sdgs-goal-1-tangerang-2026",
+    "nama": "Sistem Informasi SDGs Goal 1: Tanpa Kemiskinan (Kab. Tangerang 2026)",
+    "kategori": "Web App",
+    "status": "Demo Interaktif",
+    "featured": true,
+    "deskripsi": "Pendataan warga, penyaluran bantuan, pembinaan UMKM, bursa kerja, dan pemetaan dengan Chart.js serta Leaflet.",
+    "teknologi": [
+      "HTML5",
+      "CSS3",
+      "Vanilla JS",
+      "Chart.js",
+      "Leaflet Map",
+      "LocalStorage"
+    ],
+    "fitur": [
+      "Dashboard analitik tren penurunan kemiskinan BPS 2021–2025",
+      "Pendataan penduduk desil 1–2 dan penyaluran bansos PKH/BLT",
+      "Peta spasial zona kemiskinan kecamatan Kabupaten Tangerang",
+      "Program UMKM binaan, bursa kerja, donasi, dan pengaduan masyarakat"
+    ],
+    "dokumentasi": "Mendukung simulasi CRUD client-side penuh via LocalStorage dan cetak laporan siap PDF.",
+    "demo_url": "https://ibnuandriano.com/sdgs-demo/index.html",
+    "repo_url": "",
+    "latar_belakang": "Pengambil keputusan membutuhkan cara untuk melihat ringkasan indikator kemiskinan dan menelusuri modul layanan terkait.",
+    "tujuan": "Menyediakan prototipe dashboard dan modul layanan untuk demonstrasi alur pemantauan.",
+    "peran": "Pengembangan proyek akademik; rincian kontribusi per anggota perlu dicatat pada dokumentasi proyek.",
+    "arsitektur": "Antarmuka HTML/CSS/JavaScript; data simulasi tersimpan di browser; Chart.js dan Leaflet digunakan pada modul visual.",
+    "tantangan": "Menjaga alur sepuluh modul tetap mudah dinavigasi dan data demo konsisten.",
+    "solusi": "Membagi fitur menjadi modul terpisah dan menyediakan data simulasi untuk interaksi browser.",
+    "hasil": "Demo interaktif tersedia. Validasi pengguna dan dampak layanan belum diukur."
+  },
+  {
+    "id": 2,
+    "slug": "soto-lamongan-cak-joyo",
+    "nama": "Soto Lamongan Cak Joyo",
+    "kategori": "E-Commerce",
+    "status": "Aktif",
+    "featured": true,
+    "deskripsi": "Pemesanan makan di tempat, bawa pulang, dan pengantaran dengan pelacakan pesanan, notifikasi kasir, dan struk digital.",
+    "teknologi": [
+      "JavaScript",
+      "Supabase",
+      "PostgreSQL",
+      "Cloudflare Pages"
+    ],
+    "fitur": [
+      "25 menu dengan foto dan harga",
+      "Nomor pesanan harian dan pelacakan di browser pemesan",
+      "Notifikasi suara dan pencarian pesanan untuk kasir",
+      "Cetak struk Bluetooth, thermal 58 atau 80 mm, dan PDF",
+      "Laporan penjualan per tanggal dan ekspor CSV"
+    ],
+    "dokumentasi": "Website operasional. Kirim pesanan hanya jika Anda benar-benar ingin memesan.",
+    "demo_url": "https://soto-lamongan-cak-joyo.pages.dev/",
+    "repo_url": "",
+    "latar_belakang": "Usaha kuliner membutuhkan katalog menu dan alur pencatatan pesanan berbasis web.",
+    "tujuan": "Memudahkan pelanggan memesan dan memantau kesiapan pesanan.",
+    "peran": "Mengembangkan alur pelanggan, dashboard dan basis data.",
+    "arsitektur": "Cloudflare Pages menyajikan situs. Fungsi PostgreSQL di Supabase memeriksa harga, hak akses dan ketersediaan meja serta membuat nomor pesanan sesuai tanggal WIB.",
+    "tantangan": "Menghindari pemilihan meja yang sama dan menjaga data pelanggan.",
+    "solusi": "Validasi harga dan meja di server serta kode pelacakan acak.",
+    "hasil": "Pelanggan dapat memesan dan pemilik dapat menindaklanjuti pesanan melalui dashboard."
+  },
+  {
+    "id": 3,
+    "slug": "inventaris-pemindaian-barcode",
+    "nama": "Warehouse Export Scanner — PT Adis Dimension Footwear",
+    "kategori": "System Information",
+    "status": "Aplikasi Railway",
+    "featured": true,
+    "deskripsi": "Impor manifes Excel/CSV, verifikasi kode batang dan daftar kemasan ekspor, riwayat pemindaian, serta pelacakan pengiriman.",
+    "teknologi": [
+      "Next.js",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Auth.js"
+    ],
+    "fitur": [
+      "Impor dan pratinjau manifest Excel/CSV",
+      "Pemindaian kamera, scanner USB/Bluetooth, dan input manual",
+      "Peringatan pemindaian ganda serta riwayat aktivitas",
+      "Dashboard pengiriman dan pengelolaan akun berbasis peran"
+    ],
+    "dokumentasi": "Aplikasi Railway memerlukan akun yang disetujui. Simulasi portofolio tersedia dengan data sintetis. Repositori GitHub bersifat privat.",
+    "demo_url": "https://pt-adis-warehouse-scanner.up.railway.app",
+    "repo_url": "",
+    "latar_belakang": "Tim gudang perlu mencocokkan barcode barang dengan packing list, PO, dan tujuan pengiriman.",
+    "tujuan": "Mendukung verifikasi barang dan pemantauan progres pengiriman.",
+    "peran": "Pengembangan aplikasi pemindaian gudang dan alur pengelolaan manifest.",
+    "arsitektur": "Next.js dan TypeScript menangani antarmuka dan server. Prisma mengakses PostgreSQL, sementara Auth.js mengelola sesi pengguna.",
+    "tantangan": "Menangani barcode duplikat, format manifest, dan perubahan daftar saat beberapa petugas bekerja.",
+    "solusi": "Validasi manifest sebelum impor, pencatatan scan ganda, dan pengendalian revisi manifest.",
+    "hasil": "Aplikasi tersedia di Railway dengan akses akun terotorisasi. Simulasi publik menggunakan data sintetis."
+  },
+  {
+    "id": 4,
+    "slug": "portfolio-career-platform",
+    "nama": "UI/UX Design System & Career Portfolio Platform",
+    "kategori": "UI/UX",
+    "status": "Situs Portofolio",
+    "featured": false,
+    "deskripsi": "Portofolio responsif dengan pencarian, tema gelap dan terang, blog, panel pengelolaan lokal, dan CV PDF otomatis.",
+    "teknologi": [
+      "HTML5",
+      "CSS3",
+      "Vanilla JS",
+      "JSON",
+      "LocalStorage",
+      "Figma"
+    ],
+    "fitur": [
+      "Arsitektur multi-page tanpa ketergantungan backend atau database",
+      "Global search instan dan sistem filter dinamis",
+      "Admin dashboard offline untuk pengelolaan seluruh konten"
+    ],
+    "dokumentasi": "Dioptimalkan untuk hosting ringan pada Nginx, Apache, aaPanel, CasaOS, dan STB Linux.",
+    "demo_url": "https://ibnuandriano.com/",
+    "repo_url": "",
+    "latar_belakang": "Kebutuhan menyajikan profil, rekam jejak, proyek, dan kontak dalam beberapa halaman yang mudah diperbarui.",
+    "tujuan": "Menghimpun materi karier dan proyek dalam satu situs responsif.",
+    "peran": "Perancangan dan pengembangan portofolio pribadi.",
+    "arsitektur": "PHP/MySQL untuk situs utama dinamis dan HTML/CSS/JavaScript/JSON/LocalStorage untuk halaman portofolio statis.",
+    "tantangan": "Menjaga konten konsisten antara penyimpanan data dan beberapa halaman.",
+    "solusi": "Memisahkan data konten ke berkas JSON dan menggunakan modul penyimpanan frontend.",
+    "hasil": "Situs multi-halaman dengan profil, proyek, CV, keahlian, pengalaman, sertifikasi, blog, dan kontak."
+  },
+  {
+    "id": 5,
+    "nama": "Sistem Informasi Manajemen Inventaris dan Stok Gudang",
+    "kategori": "Aplikasi Web",
+    "status": "Proyek pribadi",
+    "featured": false,
+    "deskripsi": "Pencatatan mutasi barang, peringatan stok minimum, serta cetak laporan audit bulanan dengan PHP, MySQL, dan DataTables.",
+    "teknologi": [
+      "PHP",
+      "MySQL",
+      "DataTables",
+      "Bootstrap 5"
+    ],
+    "fitur": [
+      "Mutasi barang",
+      "Peringatan stok minimum",
+      "Laporan audit"
+    ],
+    "dokumentasi": "Simulasi pengelolaan persediaan gudang.",
+    "demo_url": "https://ibnuandriano.com/inventaris-demo/index.html",
+    "repo_url": ""
+  }
+]
