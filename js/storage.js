@@ -43,6 +43,7 @@ const CareerStorage={
  if(v.photo===false)d.profile.avatar=''
  const warehouse = d.projects.find(project => project.slug === 'inventaris-pemindaian-barcode')
  if(warehouse){
+   warehouse.nama = 'Planning Actual Match (PAN) — PT Adis Dimension Footwear'
    warehouse.production_url = ''
    warehouse.dokumentasi_url = '/warehouse-scanner.html'
    warehouse.demo_url = '/warehouse-demo/index.html'
