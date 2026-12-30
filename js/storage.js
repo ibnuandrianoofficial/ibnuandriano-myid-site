@@ -1,4 +1,5 @@
 const BASE='https://ibnu-id-admin.ibnuandrianoofficial.workers.dev/'
+const PAN_PROJECT_NAME = 'Planning Actual Match (PAN)'
 let currentRevision
 async function liveData(){
  for(let n=0;n<2;n++)try{
@@ -12,6 +13,16 @@ async function liveData(){
  const box=document.createElement('section')
  box.className='card container';box.style.marginTop='96px'
  box.innerHTML='<h2>Data belum dapat dimuat</h2><p>Periksa koneksi internet lalu coba lagi.</p><a href="admin.html">Admin</a> · <a href="">Muat ulang</a>'
+ if(['home','portfolio','projects'].includes(document.body.dataset.page)){
+   const project = document.createElement('section')
+   const heading = document.createElement('h2')
+   const link = document.createElement('a')
+   link.href = '/warehouse-scanner.html'
+   heading.textContent = PAN_PROJECT_NAME + ' — PT Adis Dimension Footwear'
+   link.textContent = 'Tentang proyek'
+   project.append(heading, link)
+   box.append(project)
+ }
  document.querySelector('main')?.replaceChildren(box)
  throw Error('Layanan tidak tersedia')
 }
@@ -43,7 +54,7 @@ const CareerStorage={
  if(v.photo===false)d.profile.avatar=''
  const warehouse = d.projects.find(project => project.slug === 'inventaris-pemindaian-barcode')
  if(warehouse){
-   warehouse.nama = 'Planning Actual Match (PAN) — PT Adis Dimension Footwear'
+   warehouse.nama = PAN_PROJECT_NAME + ' — PT Adis Dimension Footwear'
    warehouse.production_url = ''
    warehouse.dokumentasi_url = '/warehouse-scanner.html'
    warehouse.demo_url = '/warehouse-demo/index.html'
