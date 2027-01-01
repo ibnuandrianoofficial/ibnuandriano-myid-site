@@ -86,7 +86,7 @@
       "Dashboard pengiriman dan pengelolaan akun berbasis peran"
     ],
     "dokumentasi": "Aplikasi Railway memerlukan akun yang disetujui. Simulasi portofolio tersedia dengan data sintetis. Repositori GitHub bersifat privat.",
-    "demo_url": "https://pt-adis-warehouse-scanner.up.railway.app",
+    "demo_url": "https://pt-adis-dimension-footwear-production.up.railway.app",
     "repo_url": "",
     "latar_belakang": "Tim gudang perlu mencocokkan barcode barang dengan packing list, PO, dan tujuan pengiriman.",
     "tujuan": "Mendukung verifikasi barang dan pemantauan progres pengiriman.",

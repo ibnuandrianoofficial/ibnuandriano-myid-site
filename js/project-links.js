@@ -12,7 +12,7 @@ window.ProjectLinks = (() => {
   function links(project) {
     const scanner = project.slug === 'inventaris-pemindaian-barcode';
     const soto = project.slug === 'soto-lamongan-cak-joyo';
-    const web = scanner ? 'https://pt-adis-warehouse-scanner.up.railway.app/'
+    const web = scanner ? 'https://pt-adis-dimension-footwear-production.up.railway.app/'
       : soto ? 'https://soto-lamongan-cak-joyo.pages.dev/'
       : safe(project.production_url || project.web_url || project.demo_url);
     const demo = scanner ? '/warehouse-demo/index.html' : soto ? '/soto-demo/index.html' : safe(project.demo_url);
