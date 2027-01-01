@@ -78,7 +78,7 @@ const CareerStorage={
    warehouse.demo_url = '/warehouse-demo/index.html'
    if(warehouse.status==='Aplikasi Railway')warehouse.status='Demo interaktif'
    warehouse.dokumentasi = 'Demo publik menggunakan data sintetis untuk mencoba pemindaian dan pengelolaan manifest.'
-   warehouse.deskripsi = 'Impor dan ekspor Excel/CSV, buka isi daftar per PO, dan periksa barcode barang. Petugas dengan akun aktif dapat memindai tanpa menunggu Super Admin masuk.'
+   warehouse.deskripsi = 'Impor dan ekspor Excel/CSV, pindai barcode, dan aktifkan kembali PO yang tersimpan. Saat file diunggah ulang, barcode yang sudah terdaftar dilewati.'
    warehouse.fitur = [
      ...warehouse.fitur,
      'Pengelolaan dua Super Admin dan pemulihan kata sandi melalui OTP email'
