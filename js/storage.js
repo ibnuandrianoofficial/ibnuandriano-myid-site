@@ -74,6 +74,7 @@ const CareerStorage={
  if(warehouse){
    warehouse.nama = PAM_PROJECT_NAME + ' — PT Adis Dimension Footwear'
    warehouse.production_url = ''
+   warehouse.repo_url = 'https://github.com/ibnuandrianoofficial/planning-actual-match-pam'
    warehouse.dokumentasi_url = '/warehouse-scanner.html'
    warehouse.demo_url = '/warehouse-demo/index.html'
    if(warehouse.status==='Aplikasi Railway')warehouse.status='Demo interaktif'
